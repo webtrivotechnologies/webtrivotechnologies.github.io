@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 412, height: 823 } });
+const c = await p.context().newCDPSession(p);
+await c.send('Performance.enable');
+await p.goto(process.env.BASE || 'http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+const m0 = Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value]));
+await p.waitForTimeout(4000);
+const m1 = Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value]));
+const d = k => +(m1[k]-m0[k]).toFixed(3);
+console.log('idle 4s -> TaskDuration', d('TaskDuration'), 'ScriptDuration', d('ScriptDuration'), 'LayoutDuration', d('LayoutDuration'), 'RecalcStyle', d('RecalcStyleDuration'), 'layouts', d('LayoutCount'), 'recalcs', d('RecalcStyleCount'));
+console.log('load totals: Task', m0.TaskDuration.toFixed(2), 'Script', m0.ScriptDuration.toFixed(2), 'Layout', m0.LayoutDuration.toFixed(2), 'Style', m0.RecalcStyleDuration.toFixed(2), 'Nodes', m0.Nodes);
+await b.close();

@@ -2,110 +2,75 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Webtrivo Technologies | Custom Software, Web &amp; Mobile App Development</title>
     <meta
       name="description"
-      content="Custom web, mobile app, CRM, ERP, and e-commerce development for global businesses. Book a free Webtrivo consultation."
+      content="Remote software development company for international clients. Custom websites, mobile apps, SaaS, e-commerce, CRM/ERP and AI automation, delivered as fixed-scope projects or dedicated teams."
     />
+    <meta name="keywords" content="custom software development company, full stack development services, web development services, mobile app development services, SaaS development, AI automation services, remote software developers" />
+    <meta name="author" content="Webtrivo Technologies" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://webtrivotechnologies.github.io/" />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="Webtrivo Technologies - Custom Web, App, CRM & ERP Development" />
+    <meta name="theme-color" content="#050816" />
+    <meta name="color-scheme" content="light dark" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:site_name" content="Webtrivo Technologies" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Webtrivo Technologies | Custom Software, Web & Mobile App Development" />
     <meta
       property="og:description"
-      content="Custom software development, CRM development, ERP solutions, mobile apps, and web development for USA, UK, UAE, and global businesses."
+      content="Remote software development for international clients: websites, mobile apps, SaaS, e-commerce, CRM/ERP and AI automation."
     />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://webtrivotechnologies.github.io/" />
-    <meta property="og:image" content="https://webtrivotechnologies.github.io/assets/og-webtrivo.svg" />
+    <meta property="og:image" content="https://webtrivotechnologies.github.io/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Webtrivo Technologies – custom software development" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Webtrivo Technologies - Custom Web, App, CRM & ERP Development" />
+    <meta name="twitter:title" content="Webtrivo Technologies | Custom Software, Web & Mobile App Development" />
     <meta
       name="twitter:description"
-      content="Custom web, mobile app, CRM, ERP, and e-commerce development for global businesses."
+      content="Remote software development for international clients: websites, mobile apps, SaaS, e-commerce, CRM/ERP and AI automation."
     />
-    <meta name="twitter:image" content="https://webtrivotechnologies.github.io/assets/og-webtrivo.svg" />
-    <meta name="theme-color" content="#0b63f6" />
-    <title>Webtrivo Technologies - Web, App, CRM & ERP Development</title>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Webtrivo Technologies",
-        "url": "https://webtrivotechnologies.github.io/",
-        "logo": "https://webtrivotechnologies.github.io/assets/og-webtrivo.svg",
-        "email": "riteshkumar7463867570@gmail.com",
-        "description": "Custom software development, web development, mobile app development, CRM development, ERP solutions, and e-commerce development for global businesses.",
-        "areaServed": ["USA", "UK", "Australia", "UAE", "Germany", "International"],
-                "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "email": "riteshkumar7463867570@gmail.com",
-          "url": "https://wa.me/917463867570"
-        }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "How long does a typical project take?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A focused website can take a few weeks, while CRM, ERP, mobile app, and custom software builds depend on scope, integrations, and review cycles."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can you support us after launch?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Webtrivo Technologies offers maintenance, performance improvements, bug fixes, hosting support, and feature iteration after launch."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you sign NDAs?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. We can work under NDA and keep product ideas, business processes, and technical details confidential."
-            }
-          }
-        ]
-      }
-    </script>
+    <meta name="twitter:image" content="https://webtrivotechnologies.github.io/og-image.png" />
+
     <script>
-      (() => {
-        const saved = localStorage.getItem("webtrivo-theme") || "system";
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const resolved = saved === "system" ? (prefersDark ? "dark" : "light") : saved;
-        document.documentElement.dataset.themeChoice = saved;
-        if (resolved === "dark") {
-          document.documentElement.dataset.theme = "dark";
-        } else {
-          document.documentElement.removeAttribute("data-theme");
-        }
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        try {
+          var saved = localStorage.getItem("webtrivo-theme") || "system";
+          var dark = saved === "dark" || (saved === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          d.dataset.themeChoice = saved;
+          if (dark) d.dataset.theme = "dark";
+        } catch (e) {}
       })();
     </script>
-    <link rel="stylesheet" href="/assets/index.css" data-github-pages-fallback />
+    <script type="module" crossorigin src="/assets/app--NL4QIpO.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app-BTCWAj6a.css">
   </head>
   <body>
     <div id="root"></div>
-    <script>
-      if (
-        location.hostname.endsWith("github.io") &&
-        !document.querySelector('script[src="/assets/index.js"][crossorigin]')
-      ) {
-        const script = document.createElement("script");
-        script.type = "module";
-        script.src = "/assets/index.js";
-        document.head.appendChild(script);
-      }
-    </script>
-    <script type="module" src="/src/main.tsx"></script>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 6rem 1.25rem 3rem; line-height: 1.6">
+        <h1>Webtrivo Technologies</h1>
+        <p>
+          Remote software development company serving international clients: custom websites, full-stack and mobile apps, SaaS and MVPs,
+          e-commerce, WordPress, CRM/ERP, AI automation, REST APIs, cloud deployment, UI/UX design, maintenance and QA.
+        </p>
+        <p>Please enable JavaScript to view the full website, or contact us directly:</p>
+        <ul>
+          <li>Email: <a href="mailto:riteshkumar7463867570@gmail.com">riteshkumar7463867570@gmail.com</a></li>
+          <li>WhatsApp: <a href="https://wa.me/917463867570">+91 74638 67570</a></li>
+        </ul>
+      </main>
+    </noscript>
   </body>
 </html>

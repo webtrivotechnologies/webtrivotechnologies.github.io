@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+await p.click('.menu-btn'); await p.waitForTimeout(900);
+await p.screenshot({ path: 'qa/after/drawer-375.png' });
+await ctx.close();
+const l = await b.newContext({ viewport: { width: 812, height: 375 }, isMobile: true, hasTouch: true });
+const q = await l.newPage();
+await q.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' }); await q.waitForTimeout(800);
+await q.screenshot({ path: 'qa/after/landscape-812x375.png' });
+await q.click('.menu-btn'); await q.waitForTimeout(900);
+const fits = await q.evaluate(() => { const p = document.querySelector('.drawer__panel'); return [p.scrollHeight, p.clientHeight]; });
+console.log('landscape drawer scrollHeight/clientHeight', fits);
+await q.screenshot({ path: 'qa/after/drawer-landscape.png' });
+await b.close();

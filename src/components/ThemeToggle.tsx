@@ -1,59 +1,37 @@
-import { Laptop, Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
-type ThemeChoice = "light" | "dark" | "system";
+type Choice = "system" | "light" | "dark";
+const order: Choice[] = ["system", "light", "dark"];
 
-const choices: ThemeChoice[] = ["system", "light", "dark"];
-
-function resolveTheme(choice: ThemeChoice) {
-  if (choice === "system") {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  return choice;
-}
-
-function applyTheme(choice: ThemeChoice) {
-  const resolved = resolveTheme(choice);
+function apply(choice: Choice) {
+  const dark = choice === "dark" || (choice === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.themeChoice = choice;
-  if (resolved === "dark") {
-    document.documentElement.dataset.theme = "dark";
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-  }
+  if (dark) document.documentElement.dataset.theme = "dark";
+  else document.documentElement.removeAttribute("data-theme");
 }
 
 export default function ThemeToggle() {
-  const [choice, setChoice] = useState<ThemeChoice>(() => {
+  const [choice, setChoice] = useState<Choice>(() => {
     const stored = localStorage.getItem("webtrivo-theme");
-    return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+    return stored === "light" || stored === "dark" ? stored : "system";
   });
 
   useEffect(() => {
-    applyTheme(choice);
+    apply(choice);
     localStorage.setItem("webtrivo-theme", choice);
-
+    if (choice !== "system") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const handleChange = () => {
-      if (choice === "system") applyTheme("system");
-    };
-
-    media.addEventListener("change", handleChange);
-    return () => media.removeEventListener("change", handleChange);
+    const onChange = () => apply("system");
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
   }, [choice]);
 
-  const Icon = choice === "light" ? Sun : choice === "dark" ? Moon : Laptop;
-  const nextChoice = choices[(choices.indexOf(choice) + 1) % choices.length];
-
+  const next = order[(order.indexOf(choice) + 1) % order.length];
+  const Icon = choice === "light" ? Sun : choice === "dark" ? Moon : Monitor;
   return (
-    <button
-      className="theme-toggle"
-      type="button"
-      aria-label={`Theme: ${choice}. Switch to ${nextChoice}.`}
-      title={`Theme: ${choice}`}
-      onClick={() => setChoice(nextChoice)}
-    >
-      <Icon size={18} />
-      <span>{choice}</span>
+    <button type="button" className="icon-btn" onClick={() => setChoice(next)} aria-label={`Colour theme: ${choice}. Switch to ${next}.`} title={`Theme: ${choice}`}>
+      <Icon size={18} aria-hidden="true" />
     </button>
   );
 }

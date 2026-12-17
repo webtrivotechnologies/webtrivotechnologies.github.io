@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+qa/dist-form/
+qa/lh/
+qa/shots*/
+qa/after/
+qa/preview*.log

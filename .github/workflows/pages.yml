@@ -36,6 +36,11 @@ jobs:
 
       - name: Build static site
         run: npm run build
+        env:
+          SYNC_ROOT: "0"
+          # Optional repository *variable* (Settings > Secrets and variables > Actions > Variables).
+          # Public Formspree-compatible endpoint for the contact form. Never store private keys here.
+          VITE_FORM_ENDPOINT: ${{ vars.VITE_FORM_ENDPOINT }}
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

@@ -1,55 +1,69 @@
-import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, type Plugin} from 'vite';
 
-function copySeoStaticFiles() {
+const root = __dirname;
+
+/**
+ * The HTML entry is `app.html` so that the repository root `index.html` can be the committed build output.
+ * (GitHub Pages is currently served from the branch root; the Actions workflow deploys `dist/`.)
+ * This plugin:
+ *  - serves app.html at "/" during `vite dev` / `vite preview`
+ *  - emits it as dist/index.html
+ *  - mirrors the finished build into the repository root so both Pages modes serve identical files
+ *    (skip with SYNC_ROOT=0).
+ */
+function pagesRootSync(): Plugin {
+  let dist = path.resolve(root, 'dist');
+  const copyDir = (from: string, to: string) => {
+    fs.mkdirSync(to, {recursive: true});
+    for (const entry of fs.readdirSync(from, {withFileTypes: true})) {
+      const source = path.join(from, entry.name);
+      const target = path.join(to, entry.name);
+      if (entry.isDirectory()) copyDir(source, target);
+      else fs.copyFileSync(source, target);
+    }
+  };
   return {
-    name: 'copy-seo-static-files',
+    name: 'pages-root-sync',
+    configResolved(config) {
+      dist = path.resolve(config.root, config.build.outDir);
+    },
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        if (req.url === '/' || req.url?.startsWith('/?')) req.url = '/app.html';
+        next();
+      });
+    },
     closeBundle() {
-      const files = ['robots.txt', 'sitemap.xml', '404.html'];
-      for (const file of files) {
-        const source = path.resolve(__dirname, file);
-        if (fs.existsSync(source)) {
-          fs.copyFileSync(source, path.resolve(__dirname, 'dist', file));
+      const emitted = path.join(dist, 'app.html');
+      if (fs.existsSync(emitted)) fs.renameSync(emitted, path.join(dist, 'index.html'));
+      if (process.env.SYNC_ROOT === '0' || !fs.existsSync(path.join(dist, 'index.html'))) return;
+      // Remove stale generated files, then copy the fresh build over the repository root.
+      for (const dir of ['assets', 'portfolio']) {
+        const target = path.join(root, dir);
+        if (!fs.existsSync(target)) continue;
+        for (const file of fs.readdirSync(target)) {
+          const full = path.join(target, file);
+          if (fs.statSync(full).isFile()) fs.rmSync(full);
         }
       }
-
-      const ogSource = path.resolve(__dirname, 'assets', 'og-webtrivo.svg');
-      const ogTargetDir = path.resolve(__dirname, 'dist', 'assets');
-      if (fs.existsSync(ogSource)) {
-        fs.mkdirSync(ogTargetDir, {recursive: true});
-        fs.copyFileSync(ogSource, path.join(ogTargetDir, 'og-webtrivo.svg'));
-      }
+      copyDir(dist, root);
     },
   };
 }
 
-export default defineConfig(() => {
-  return {
-    base: '/',
-    plugins: [react(), tailwindcss(), copySeoStaticFiles()],
-    build: {
-      rollupOptions: {
-        output: {
-          entryFileNames: 'assets/[name].js',
-          chunkFileNames: 'assets/[name].js',
-          assetFileNames: 'assets/[name][extname]',
-        },
-      },
-    },
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
-    server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
-      hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
-      watch: process.env.DISABLE_HMR === 'true' ? null : {},
-    },
-  };
+export default defineConfig({
+  base: '/',
+  plugins: [react(), pagesRootSync()],
+  build: {
+    rollupOptions: {input: path.resolve(root, 'app.html')},
+    target: 'es2020',
+    cssCodeSplit: true,
+    chunkSizeWarningLimit: 900,
+  },
+  resolve: {alias: {'@': path.resolve(root, '.')}},
+  server: {hmr: process.env.DISABLE_HMR !== 'true'},
+  preview: {host: '127.0.0.1'},
 });
